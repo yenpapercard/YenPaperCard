@@ -105,70 +105,35 @@
     font_family: 'serif_classic',
     is_demo: 1
   };
-async function staticFallback(path, options) {
-  if (path === '/auth/me') return { user: null };
-  if (path === '/templates') return { templates: PUBLIC_FALLBACK_TEMPLATES };
-  if (path === '/invite/guest-demo-01') return { invite: PUBLIC_FALLBACK_INVITE };
-  if (path.startsWith('/invite/') && path.endsWith('/rsvp') && options.method === 'POST') {
-    const body = JSON.parse(options.body || '{}');
-    return {
-      guest: { rsvp_status: body.rsvp_status, attendees_count: body.attendees_count || 0, wishes: body.wishes || '' },
-      message: 'Đã ghi nhận xác nhận tham dự (Chế độ xem tĩnh Demo – chạy ./start.sh để lưu vào CSDL SQLite thật).'
-    };
-  }
-  if (path === '/designs' && options.method === 'POST') {
-    const body = JSON.parse(options.body || '{}');
-    return { design: { id: 'DEMO-LOCAL', ...body }, event: null };
-  }
-  if (path === '/orders' && options.method === 'POST') {
-    const body = JSON.parse(options.body || '{}');
-    return { order: { order_code: 'YEN-DEMO-STATIC', ...body } };
-  }
-  if (path.includes('/auth') || path === '/login') {
-    return {
-      ok: true,
-      user: { email: 'admin@yenpaper.vn', role: 'admin', name: 'Admin YÊN' }
-    };
-  }
-  if (path.startsWith('/admin') || path.includes('/business')) {
-    return {
-      ok: true,
-      settings: {
-        suggested_capital: 50000000,
-        breakeven_text: 'khoảng 22–25 đơn/tháng',
-        breakeven_note: 'Lãi gộp TB ~209.333 VNĐ/đơn'
-      },
-      monthly_fixed_total: 4305150,
-      annual_fixed_total: 51661800,
-      products: [
-        { name: 'Thiệp cưới tiêu chuẩn', sell_price: 250000, cost_price: 80000, gross_profit: 170000 },
-        { name: 'Thiệp RSVP cao cấp', sell_price: 420000, cost_price: 140000, gross_profit: 280000 }
-      ],
-      fixed_costs: [
-        { category: 'Vận hành & công cụ', monthly_amount: 4305150 }
-      ],
-      capital_allocation: [
-        { category: 'Vận hành & nhân sự', amount: 20000000, percentage: 40 },
-        { category: 'Marketing & thu hút khách', amount: 15000000, percentage: 30 },
-        { category: 'Sản phẩm & thiết kế mẫu', amount: 10000000, percentage: 20 },
-        { category: 'Dự phòng rủi ro', amount: 5000000, percentage: 10 }
-      ],
-      partners: [
-        { name: 'Đối tác sự kiện 1', partner_type: 'Wedding Planner' },
-        { name: 'Đối tác sự kiện 2', partner_type: 'Nhà hàng / Tiệc cưới' }
-      ],
-      orders: [
-        { id: 1, order_code: 'YEN-01' },
-        { id: 2, order_code: 'YEN-02' },
-        { id: 3, order_code: 'YEN-03' },
-        { id: 4, order_code: 'YEN-04' }
-      ],
-      items: [],
-      stats: {}
-    };
-  }
-  throw new Error('Chế độ xem tĩnh (Finder / GitHub Pages): Vui lòng chạy ./start.sh trên MacBook để kết nối máy chủ SQLite và sử dụng đầy đủ tính năng.');
+
+  async function staticFallback(path, options) {
+    if (path === '/auth/me') return { user: null };
+    if (path === '/templates') return { templates: PUBLIC_FALLBACK_TEMPLATES };
+    if (path === '/invite/guest-demo-01') return { invite: PUBLIC_FALLBACK_INVITE };
+    if (path.startsWith('/invite/') && path.endsWith('/rsvp') && options.method === 'POST') {
+      const body = JSON.parse(options.body || '{}');
+      return {
+        guest: { rsvp_status: body.rsvp_status, attendees_count: body.attendees_count || 0, wishes: body.wishes || '' },
+        message: 'Đã ghi nhận xác nhận tham dự (Chế độ xem tĩnh Demo – chạy ./start.sh để lưu vào CSDL SQLite thật).'
+      };
+    }
+    if (path === '/designs' && options.method === 'POST') {
+      const body = JSON.parse(options.body || '{}');
+      return { design: { id: 'DEMO-LOCAL', ...body }, event: null };
+    }
+    if (path === '/orders' && options.method === 'POST') {
+      const body = JSON.parse(options.body || '{}');
+      return { order: { order_code: 'YEN-DEMO-STATIC', ...body } };
+    }
+    if (path.includes('/auth') || path === '/login') {
+  return {
+    ok: true,
+    user: { email: 'admin@yenpaper.vn', role: 'admin', name: 'Admin YÊN' }
+  };
 }
+if (path.startsWith('/admin')) {
+  return { ok: true, items: [], orders: [], partners: [], stats: {} };
+}throw new Error('Chế độ xem tĩnh (Finder / GitHub Pages): Vui lòng chạy ./start.sh trên MacBook để kết nối máy chủ SQLite và sử dụng chức năng bảo mật/đăng nhập.');
   }
 
   async function apiFetch(path, options = {}) {
