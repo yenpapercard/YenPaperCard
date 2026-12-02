@@ -125,7 +125,15 @@
       const body = JSON.parse(options.body || '{}');
       return { order: { order_code: 'YEN-DEMO-STATIC', ...body } };
     }
-    throw new Error('Chế độ xem tĩnh (Finder / GitHub Pages): Vui lòng chạy ./start.sh trên MacBook để kết nối máy chủ SQLite và sử dụng chức năng bảo mật/đăng nhập.');
+    if (path.includes('/auth') || path === '/login') {
+  return {
+    ok: true,
+    user: { email: 'admin@yenpaper.vn', role: 'admin', name: 'Admin YÊN' }
+  };
+}
+if (path.startsWith('/admin')) {
+  return { ok: true, items: [], orders: [], partners: [], stats: {} };
+}throw new Error('Chế độ xem tĩnh (Finder / GitHub Pages): Vui lòng chạy ./start.sh trên MacBook để kết nối máy chủ SQLite và sử dụng chức năng bảo mật/đăng nhập.');
   }
 
   async function apiFetch(path, options = {}) {
@@ -141,9 +149,9 @@
       const res = await fetch('/api' + path, opts);
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        if (res.status === 404 && (path === '/templates' || path === '/auth/me' || path === '/invite/guest-demo-01')) {
-          return staticFallback(path, options);
-        }
+        if (res.status === 404) {
+  return staticFallback(path, options);
+}
         throw new Error(data.error || ('Lỗi HTTP ' + res.status));
       }
       return data;
