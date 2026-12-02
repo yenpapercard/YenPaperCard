@@ -132,7 +132,7 @@
   };
 }
 if (path.startsWith('/admin')) {
-  return { ok: true, items: [], orders: [], partners: [], stats: {} };
+  return { ok: true, products: [], items: [], orders: [], partners: [], stats: {} };
 }throw new Error('Chế độ xem tĩnh (Finder / GitHub Pages): Vui lòng chạy ./start.sh trên MacBook để kết nối máy chủ SQLite và sử dụng chức năng bảo mật/đăng nhập.');
   }
 
