@@ -70,7 +70,7 @@
 
     if (!data) return null;
 
-    const { settings, monthly_fixed_total, annual_fixed_total, products, fixed_costs, capital_allocation, partners, orders } = data;
+    const { settings = {}, monthly_fixed_total = 0, annual_fixed_total = 0, products = [], fixed_costs = [], capital_allocation = [], partners = [], orders = [] } = data || {};
 
     const avgGrossProfit = products.length > 0
       ? Math.round(products.reduce((s, p) => s + Number(p.gross_profit || 0), 0) / products.length)
